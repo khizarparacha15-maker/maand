@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M.A & CO — Pure & Premium Dry Fruits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#faf8f4;color:#2c2416;overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:10px;height:10px;background:#b8895a;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s ease}
+.cursor-f{position:fixed;width:36px;height:36px;border:1.5px solid rgba(184,137,90,0.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width 0.3s ease,height 0.3s ease,opacity 0.3s ease}
+.cursor-f.h{width:56px;height:56px;opacity:0.5}
+:root{
+  --cream:#faf8f4;--cream2:#f5f0e8;--cream3:#ede5d8;--warm:#e8dcc8;--tan:#d4c4a8;
+  --bl:#b8895a;--br:#8b5e3c;--bd:#4a2f1a;--earth:#2c2416;
+  --green:#6b7c5a;--gl:#8a9e72;--gold:#c9a84c;--gol:#e2c97e;
+  --tm:#6b5a45;--ts:#9a8470;--wh:#ffffff;
+  --sh:0 8px 40px rgba(44,36,22,0.08);--shl:0 20px 60px rgba(44,36,22,0.14);
+  --r:20px;--ease:cubic-bezier(0.4,0,0.2,1);
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 6%;height:76px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,248,244,0.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(212,196,168,0.3);transition:all 0.4s var(--ease)}
+nav.sc{box-shadow:0 4px 30px rgba(44,36,22,0.07)}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;letter-spacing:0.04em;color:var(--earth);cursor:none;display:flex;align-items:center;gap:10px;text-decoration:none;border:none;background:none}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:34px;list-style:none}
+.nl a{font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--tm);text-decoration:none;position:relative;padding-bottom:3px;transition:color 0.3s;cursor:none}
+.nl a::after{content:'';position:absolute;bottom:0;left:0;right:100%;height:1px;background:var(--bl);transition:right 0.35s var(--ease)}
+.nl a:hover,.nl a.ac{color:var(--br)}
+.nl a:hover::after,.nl a.ac::after{right:0}
+.ncta{background:var(--earth)!important;color:var(--cream)!important;padding:10px 22px!important;border-radius:50px!important}
+.ncta::after{display:none!important}
+.ncta:hover{background:var(--bl)!important;color:var(--wh)!important}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;background:none;border:none}
+.ham span{display:block;width:22px;height:1.5px;background:var(--earth);transition:all 0.3s ease}
+.ham.o span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.ham.o span:nth-child(2){opacity:0}
+.ham.o span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.mob{display:none;position:fixed;top:76px;left:0;right:0;background:rgba(250,248,244,0.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--warm);z-index:999;padding:24px 6%;flex-direction:column}
+.mob.o{display:flex}
+.mob a{font-size:0.85rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--tm);text-decoration:none;padding:15px 0;border-bottom:1px solid rgba(212,196,168,0.3);cursor:none;transition:color 0.3s}
+.mob a:last-child{border-bottom:none}
+.mob a:hover{color:var(--br)}
+.page{display:none;min-height:100vh;padding-top:76px}
+.page.ac{display:block}
+.ey{display:inline-flex;align-items:center;gap:10px;font-size:0.7rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.ey::before{content:'';display:block;width:28px;height:1px;background:var(--green)}
+.sec{padding:100px 6%}
+.seca{background:var(--cream2)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;font-size:0.77rem;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;border:none;cursor:none;border-radius:50px;padding:14px 34px;transition:all 0.35s var(--ease);position:relative;overflow:hidden}
+.bd{background:var(--earth);color:var(--cream)}
+.bd::before{content:'';position:absolute;inset:0;background:var(--bl);transform:translateX(-101%);transition:transform 0.4s var(--ease)}
+.bd:hover::before{transform:translateX(0)}
+.bd span,.bd svg{position:relative;z-index:1}
+.bd:hover{color:var(--wh)}
+.bo{background:transparent;color:var(--earth);border:1.5px solid var(--tan)}
+.bo:hover{border-color:var(--bl);color:var(--bl);background:rgba(184,137,90,0.05)}
+.bg{background:var(--gold);color:var(--wh)}
+.bg:hover{background:var(--bl);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.3)}
+/* HERO */
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hl{display:flex;flex-direction:column;justify-content:center;padding:80px 7% 80px 8%;background:var(--cream);animation:fsu 0.9s 0.2s both}
+.hr{position:relative;overflow:hidden;background:var(--cream3);animation:fi 1.1s 0.1s both}
+.hr img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 10s ease}
+.hr img.rdy{transform:scale(1)}
+.ho{position:absolute;inset:0;background:linear-gradient(135deg,rgba(250,248,244,0.15) 0%,transparent 50%)}
+.hfc{position:absolute;bottom:44px;left:-20px;background:var(--wh);border-radius:18px;padding:18px 22px;box-shadow:var(--shl);display:flex;align-items:center;gap:14px;animation:fu 1s 0.9s both;border:1px solid rgba(212,196,168,0.3)}
+.fic{width:46px;height:46px;background:var(--cream2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.flt strong{display:block;font-size:0.95rem;font-weight:600;color:var(--earth)}
+.flt span{font-size:0.7rem;color:var(--ts)}
+.htg{position:absolute;top:36px;right:28px;background:rgba(250,248,244,0.9);backdrop-filter:blur(10px);border-radius:50px;padding:9px 16px;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);border:1px solid rgba(107,124,90,0.2);animation:fu 1s 1s both}
+.ht{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(3.8rem,6.5vw,6rem);line-height:1;color:var(--earth);margin-bottom:12px}
+.ht em{font-style:italic;color:var(--bl)}
+.hsub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,1.8vw,1.35rem);color:var(--gold);font-weight:400;margin-bottom:24px}
+.hd{font-size:0.9rem;font-weight:300;line-height:1.9;color:var(--tm);max-width:400px;margin-bottom:44px}
+.hbs{display:flex;gap:12px;flex-wrap:wrap}
+/* MARQUEE */
+.mq{background:var(--earth);overflow:hidden;padding:16px 0;display:flex}
+.mqt{display:flex;white-space:nowrap;animation:mq 22s linear infinite}
+.mqi{display:inline-flex;align-items:center;gap:14px;padding:0 26px;font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(250,248,244,0.45);flex-shrink:0}
+.mqi span{color:var(--gold);font-size:0.85rem}
+/* STATS */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--warm);border-top:1px solid var(--warm)}
+.sc2{padding:40px 5%;border-right:1px solid var(--warm);text-align:center;transition:background 0.3s ease}
+.sc2:last-child{border-right:none}
+.sc2:hover{background:var(--cream2)}
+.sn{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:400;color:var(--bl);display:block;line-height:1;margin-bottom:8px}
+.sl{font-size:0.73rem;font-weight:400;color:var(--ts);letter-spacing:0.08em}
+/* HOME PRODUCTS */
+.hpl{display:flex;flex-direction:column}
+.hpr{display:grid;grid-template-columns:1fr 1fr;min-height:520px;border-bottom:1px solid var(--warm);overflow:hidden}
+.hpr:last-child{border-bottom:none}
+.hpri{position:relative;overflow:hidden}
+.hpri img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s var(--ease)}
+.hpr:hover .hpri img{transform:scale(1.04)}
+.hprc{display:flex;flex-direction:column;justify-content:center;padding:64px 8%;background:var(--cream)}
+.pnum{font-family:'Playfair Display',serif;font-size:4rem;font-weight:400;color:rgba(44,36,22,0.05);line-height:1;margin-bottom:-14px;display:block}
+.pname{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;color:var(--earth);margin-bottom:14px}
+.pdesc{font-size:0.87rem;font-weight:300;line-height:1.9;color:var(--tm);margin-bottom:28px;max-width:380px}
+.ptags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.ptag{font-size:0.67rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:5px 13px;border-radius:50px;background:var(--cream3);color:var(--tm);border:1px solid var(--warm)}
+/* WHY US */
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wc{background:var(--wh);border-radius:var(--r);padding:40px 32px;border:1px solid var(--warm);transition:all 0.4s var(--ease);position:relative;overflow:hidden}
+.wc::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--bl));transform:scaleX(0);transform-origin:left;transition:transform 0.4s var(--ease)}
+.wc:hover{transform:translateY(-8px);box-shadow:var(--shl)}
+.wc:hover::before{transform:scaleX(1)}
+.wi{font-size:1.8rem;margin-bottom:18px;display:block}
+.wt{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:400;color:var(--earth);margin-bottom:10px}
+.wx{font-size:0.82rem;font-weight:300;line-height:1.8;color:var(--ts)}
+/* PAGE HERO */
+.ph{background:var(--cream2);padding:76px 6% 64px;text-align:center;border-bottom:1px solid var(--warm);position:relative;overflow:hidden}
+.ph::before{content:'M.A';position:absolute;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-size:18vw;font-weight:700;color:rgba(44,36,22,0.03);top:-10px;white-space:nowrap;pointer-events:none;letter-spacing:0.1em}
+.phc{position:relative;z-index:1}
+.pdtl{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:400;color:var(--earth);margin-bottom:14px;line-height:1.05}
+.pdsub{font-size:0.88rem;color:var(--ts);max-width:440px;margin:0 auto;font-weight:300;line-height:1.8}
+/* PRODUCTS FULL CARDS */
+.pfl{display:flex;flex-direction:column}
+.pfc{display:grid;grid-template-columns:1.1fr 0.9fr;min-height:580px;border-bottom:1px solid var(--warm);overflow:hidden}
+.pfc:nth-child(even){grid-template-columns:0.9fr 1.1fr}
+.pfc:nth-child(even) .pfci{order:2}
+.pfc:nth-child(even) .pfcc{order:1}
+.pfci{position:relative;overflow:hidden}
+.pfci img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.9s var(--ease)}
+.pfc:hover .pfci img{transform:scale(1.05)}
+.pfcio{position:absolute;inset:0;background:linear-gradient(160deg,rgba(250,248,244,0.1) 0%,transparent 60%)}
+.pfcnb{position:absolute;top:20px;left:20px;font-family:'Playfair Display',serif;font-size:5rem;font-weight:700;color:rgba(255,255,255,0.15);line-height:1;pointer-events:none}
+.pfcc{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:68px 8%}
+.pftag{font-size:0.67rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pftag::before{content:'';display:block;width:18px;height:1px;background:var(--green)}
+.pfname{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,3.4rem);font-weight:400;color:var(--earth);margin-bottom:18px;line-height:1.05}
+.pfdesc{font-size:0.88rem;font-weight:300;line-height:1.9;color:var(--tm);margin-bottom:28px;max-width:400px}
+.pfben{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.pfbi{display:flex;align-items:center;gap:10px;font-size:0.81rem;font-weight:400;color:var(--tm)}
+.pfbi::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.pfbtns{display:flex;gap:10px;flex-wrap:wrap}
+/* PRICING */
+.ptgl{display:inline-flex;background:var(--warm);border-radius:50px;padding:4px;margin:28px 0 0;gap:4px}
+.tbn{padding:10px 26px;border-radius:50px;border:none;cursor:none;font-family:'DM Sans',sans-serif;font-size:0.77rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;background:transparent;color:var(--ts);transition:all 0.3s ease}
+.tbn.ac{background:var(--wh);color:var(--earth);box-shadow:0 2px 10px rgba(44,36,22,0.1)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.pc{background:var(--wh);border-radius:var(--r);border:1px solid var(--warm);padding:44px 36px;position:relative;overflow:hidden;transition:all 0.4s var(--ease)}
+.pc:hover{transform:translateY(-8px);box-shadow:var(--shl)}
+.pcf{background:var(--earth);border-color:var(--earth);transform:scale(1.04)}
+.pcf:hover{transform:scale(1.04) translateY(-8px)}
+.pbdg{position:absolute;top:22px;right:22px;background:var(--gold);color:var(--wh);padding:5px 13px;border-radius:50px;font-size:0.63rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase}
+.ptier{font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--ts);margin-bottom:14px;display:block}
+.pcf .ptier{color:rgba(250,248,244,0.45)}
+.pnm{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:400;color:var(--earth);margin-bottom:24px}
+.pcf .pnm{color:var(--cream)}
+.prw{display:flex;align-items:baseline;gap:5px;margin-bottom:6px}
+.pcu{font-size:1rem;font-weight:500;color:var(--bl);margin-top:6px}
+.pam{font-family:'Playfair Display',serif;font-size:3rem;font-weight:400;color:var(--earth);line-height:1}
+.pcf .pcu,.pcf .pam{color:var(--gol)}
+.pun{font-size:0.78rem;color:var(--ts)}
+.pcf .pun{color:rgba(250,248,244,0.4)}
+.pno{font-size:0.73rem;color:var(--ts);margin-bottom:28px}
+.pcf .pno{color:rgba(250,248,244,0.4)}
+.pdv{height:1px;background:var(--warm);margin:24px 0}
+.pcf .pdv{background:rgba(250,248,244,0.1)}
+.pfl2{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.pfl2 li{display:flex;align-items:center;gap:10px;font-size:0.82rem;font-weight:300;color:var(--tm)}
+.pcf .pfl2 li{color:rgba(250,248,244,0.7)}
+.pfl2 li::before{content:'✓';width:18px;height:18px;border-radius:50%;background:rgba(107,124,90,0.12);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:600;flex-shrink:0}
+.pcf .pfl2 li::before{background:rgba(201,168,76,0.15);color:var(--gol)}
+.pct{width:100%;justify-content:center}
+/* BULK */
+.blk{background:var(--cream2);border-radius:var(--r);padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;border:1px solid var(--warm);margin-top:72px}
+.blk h3{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:400;color:var(--earth);margin-bottom:14px}
+.blk p{font-size:0.87rem;font-weight:300;line-height:1.9;color:var(--tm);margin-bottom:16px}
+.bis{display:flex;flex-direction:column;gap:14px}
+.bi{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:var(--wh);border-radius:14px;border:1px solid var(--warm)}
+.bin{font-size:0.85rem;font-weight:500;color:var(--earth)}
+.bip{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;color:var(--bl)}
+/* ABOUT */
+.abs{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 76px)}
+.abi{position:relative;overflow:hidden}
+.abi img{width:100%;height:100%;object-fit:cover;display:block}
+.abio{position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(44,36,22,0.4) 100%)}
+.abic{position:absolute;bottom:36px;left:36px;right:36px;color:rgba(250,248,244,0.8);font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem}
+.abcs{background:var(--cream);padding:76px 8%;display:flex;flex-direction:column;justify-content:center}
+.abtt{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:400;line-height:1.1;color:var(--earth);margin-bottom:24px}
+.abtt em{font-style:italic;color:var(--bl)}
+.abp{font-size:0.88rem;font-weight:300;line-height:1.95;color:var(--tm);margin-bottom:18px}
+.avg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.avc{background:var(--wh);border-radius:16px;padding:22px 18px;border:1px solid var(--warm);transition:all 0.3s ease}
+.avc:hover{box-shadow:var(--sh);transform:translateY(-4px)}
+.avic{font-size:1.3rem;margin-bottom:8px;display:block}
+.avn{font-size:0.8rem;font-weight:600;color:var(--earth);margin-bottom:5px}
+.avt{font-size:0.74rem;font-weight:300;line-height:1.7;color:var(--ts)}
+.stbd{background:var(--earth);padding:96px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.stbd h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;color:var(--cream);line-height:1.2;margin-bottom:22px}
+.stbd h2 em{font-style:italic;color:var(--gol)}
+.stbd p{font-size:0.87rem;font-weight:300;line-height:1.9;color:rgba(250,248,244,0.55);margin-bottom:14px}
+.stst{display:flex;gap:40px;margin-top:32px}
+.ssn{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:400;color:var(--gol);display:block;line-height:1}
+.ssl{font-size:0.7rem;color:rgba(250,248,244,0.35);letter-spacing:0.1em;text-transform:uppercase}
+.sri{border-radius:var(--r);overflow:hidden}
+.sri img{width:100%;height:420px;object-fit:cover;display:block}
+/* CONTACT */
+.cl{display:grid;grid-template-columns:0.9fr 1.1fr;gap:80px;align-items:start;max-width:1100px;margin:0 auto}
+.cll h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:400;color:var(--earth);margin-bottom:14px;line-height:1.15}
+.cll h2 em{font-style:italic;color:var(--bl)}
+.cll p{font-size:0.87rem;font-weight:300;line-height:1.9;color:var(--tm);margin-bottom:40px}
+.cd{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.cdi{width:42px;height:42px;background:var(--cream2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border:1px solid var(--warm)}
+.cdl{font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ts);margin-bottom:3px}
+.cdv{font-size:0.88rem;color:var(--earth);font-weight:400}
+.cfw{background:var(--cream2);border-radius:26px;padding:48px 44px;border:1px solid var(--warm)}
+.cfw h3{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:400;color:var(--earth);margin-bottom:6px}
+.cfw > p{font-size:0.8rem;color:var(--ts);margin-bottom:32px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ts);margin-bottom:8px}
+.fg input,.fg textarea,.fg select{width:100%;padding:14px 16px;background:var(--wh);border:1.5px solid var(--warm);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.87rem;color:var(--earth);outline:none;transition:border-color 0.3s ease,box-shadow 0.3s ease;cursor:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--bl);box-shadow:0 0 0 4px rgba(184,137,90,0.1)}
+.fg textarea{resize:vertical;min-height:115px}
+.fsm{display:none;padding:16px 20px;background:rgba(107,124,90,0.1);border-radius:12px;color:var(--green);font-size:0.83rem;font-weight:500;margin-top:14px;text-align:center;border:1px solid rgba(107,124,90,0.2)}
+/* FOOTER */
+footer{background:var(--earth);padding:76px 6% 32px}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:56px;margin-bottom:60px}
+.fln{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--cream);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.fln .dot{color:var(--gold)}
+.fd{font-size:0.8rem;font-weight:300;line-height:1.9;color:rgba(250,248,244,0.4);margin-bottom:26px;max-width:260px}
+.sr2{display:flex;gap:10px}
+.sc3{width:37px;height:37px;border-radius:50%;border:1px solid rgba(250,248,244,0.12);display:flex;align-items:center;justify-content:center;color:rgba(250,248,244,0.35);text-decoration:none;font-size:0.85rem;transition:all 0.3s;cursor:none}
+.sc3:hover{background:var(--gold);border-color:var(--gold);color:var(--wh)}
+.fc h4{font-size:0.66rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:rgba(250,248,244,0.28);margin-bottom:20px}
+.fn2{list-style:none;display:flex;flex-direction:column;gap:11px}
+.fn2 a{font-size:0.83rem;font-weight:300;color:rgba(250,248,244,0.45);text-decoration:none;transition:color 0.25s;cursor:none}
+.fn2 a:hover{color:var(--gol)}
+.fb{border-top:1px solid rgba(250,248,244,0.07);padding-top:26px;display:flex;justify-content:space-between;align-items:center}
+.fcp{font-size:0.73rem;color:rgba(250,248,244,0.22)}
+.fmade{font-family:'Playfair Display',serif;font-style:italic;font-size:0.83rem;color:rgba(250,248,244,0.16)}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 0.75s var(--ease),transform 0.75s var(--ease)}
+.rv.vi{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+/* KEYFRAMES */
+@keyframes fsu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}.hr{display:none}
+  .hpr{grid-template-columns:1fr}.hpri{min-height:300px}
+  .pfc{grid-template-columns:1fr!important}
+  .pfc:nth-child(even) .pfci,.pfc:nth-child(even) .pfcc{order:unset}
+  .pfci{min-height:320px}
+  .abs{grid-template-columns:1fr}.abi{min-height:340px}
+  .abcs{padding:60px 6%}
+  .stbd{grid-template-columns:1fr;gap:40px}.sri{display:none}
+  .ft{grid-template-columns:1fr 1fr;gap:36px}
+  .pg{grid-template-columns:1fr}.pcf{transform:scale(1)}
+  .pcf:hover{transform:translateY(-8px)}
+  .blk{grid-template-columns:1fr;gap:40px;padding:40px}
+  .cl{grid-template-columns:1fr;gap:44px}
+}
+@media(max-width:768px){
+  nav{padding:0 5%}.nl{display:none}.ham{display:flex}
+  .sr{grid-template-columns:1fr 1fr}
+  .sc2:nth-child(2){border-right:none}
+  .wg{grid-template-columns:1fr}
+  .avg{grid-template-columns:1fr}
+  .stst{flex-wrap:wrap;gap:22px}
+  .ft{grid-template-columns:1fr}
+  .fb{flex-direction:column;gap:10px;text-align:center}
+  .sec{padding:70px 5%}
+  .fr{grid-template-columns:1fr}
+  .cfw{padding:32px 22px}
+  .hprc{padding:48px 5%}
+  .pfcc{padding:48px 5%}
+}
+@media(max-width:480px){
+  .sr{grid-template-columns:1fr}
+  .sc2{border-right:none!important;border-bottom:1px solid var(--warm)}
+  .sc2:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-f" id="curf"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <button class="logo" onclick="go('home')">M.A & CO <div class="logo-dot"></div></button>
+  <ul class="nl">
+    <li><a onclick="go('home')" class="ac" id="n-home">Home</a></li>
+    <li><a onclick="go('products')" id="n-products">Products</a></li>
+    <li><a onclick="go('pricing')" id="n-pricing">Pricing</a></li>
+    <li><a onclick="go('about')" id="n-about">About</a></li>
+    <li><a onclick="go('contact')" id="n-contact" class="ncta">Contact</a></li>
+  </ul>
+  <button class="ham" id="ham" onclick="tMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a onclick="go('home')">Home</a>
+  <a onclick="go('products')">Products</a>
+  <a onclick="go('pricing')">Pricing</a>
+  <a onclick="go('about')">About</a>
+  <a onclick="go('contact')">Contact</a>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="page ac" id="home">
+  <section class="hero">
+    <div class="hl">
+      <div class="ey">Est. in the Heart of Nature</div>
+      <h1 class="ht">M.A <em>&</em><br>CO.</h1>
+      <p class="hsub">Pure & Premium Dry Fruits</p>
+      <p class="hd">We source the world's finest nuts — handpicked, naturally dried, and packed without additives. Every bite is a promise of purity.</p>
+      <div class="hbs">
+        <button class="btn bd" onclick="go('products')"><span>Explore Products</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <button class="btn bo" onclick="go('pricing')">View Pricing</button>
+      </div>
+    </div>
+    <div class="hr">
+      <img src="almonds.jpg" alt="Premium Almonds" id="hi"/>
+      <div class="ho"></div>
+      <div class="hfc"><div class="fic">🌿</div><div class="flt"><strong>100% Natural</strong><span>Zero Preservatives</span></div></div>
+      <div class="htg">✦ Premium Grade</div>
+    </div>
+  </section>
+
+  <div class="mq" aria-hidden="true">
+    <div class="mqt">
+      <div class="mqi"><span>✦</span>Almonds</div><div class="mqi"><span>✦</span>Pistachios</div>
+      <div class="mqi"><span>✦</span>Cashews</div><div class="mqi"><span>✦</span>Walnuts</div>
+      <div class="mqi"><span>✦</span>Premium Quality</div><div class="mqi"><span>✦</span>100% Natural</div>
+      <div class="mqi"><span>✦</span>Fresh Packaging</div><div class="mqi"><span>✦</span>Trusted Brand</div>
+      <div class="mqi"><span>✦</span>Almonds</div><div class="mqi"><span>✦</span>Pistachios</div>
+      <div class="mqi"><span>✦</span>Cashews</div><div class="mqi"><span>✦</span>Walnuts</div>
+      <div class="mqi"><span>✦</span>Premium Quality</div><div class="mqi"><span>✦</span>100% Natural</div>
+      <div class="mqi"><span>✦</span>Fresh Packaging</div><div class="mqi"><span>✦</span>Trusted Brand</div>
+    </div>
+  </div>
+
+  <div class="sr">
+    <div class="sc2 rv"><span class="sn">100%</span><span class="sl">All Natural</span></div>
+    <div class="sc2 rv d1"><span class="sn">4+</span><span class="sl">Global Sources</span></div>
+    <div class="sc2 rv d2"><span class="sn">10K+</span><span class="sl">Happy Customers</span></div>
+    <div class="sc2 rv d3"><span class="sn">0</span><span class="sl">Additives Used</span></div>
+  </div>
+
+  <div class="hpl">
+    <div class="hpr">
+      <div class="hpri"><img src="almonds.jpg" alt="Almonds" loading="lazy"/></div>
+      <div class="hprc rv">
+        <span class="pnum">01</span>
+        <h3 class="pname">Almonds</h3>
+        <p class="pdesc">Rich in Vitamin E, magnesium, and healthy fats. Our whole almonds are sourced from the finest orchards — crunchy, flavourful, and completely additive-free.</p>
+        <div class="ptags"><span class="ptag">High Protein</span><span class="ptag">Vitamin E</span><span class="ptag">Heart Healthy</span></div>
+        <button class="btn bd" onclick="go('products')"><span>Learn More</span></button>
+      </div>
+    </div>
+    <div class="hpr" style="direction:rtl">
+      <div class="hpri" style="direction:ltr"><img src="pistachios.jpg" alt="Pistachios" loading="lazy"/></div>
+      <div class="hprc rv" style="direction:ltr">
+        <span class="pnum">02</span>
+        <h3 class="pname">Pistachios</h3>
+        <p class="pdesc">Vibrant and flavour-packed. Our pistachios are a powerhouse of protein, fibre, and antioxidants — naturally harvested from the world's best pistachio belts.</p>
+        <div class="ptags"><span class="ptag">Antioxidant Rich</span><span class="ptag">High Fibre</span><span class="ptag">Natural</span></div>
+        <button class="btn bd" onclick="go('products')"><span>Learn More</span></button>
+      </div>
+    </div>
+    <div class="hpr">
+      <div class="hpri"><img src="cashews.jpg" alt="Cashews" loading="lazy"/></div>
+      <div class="hprc rv">
+        <span class="pnum">03</span>
+        <h3 class="pname">Cashews</h3>
+        <p class="pdesc">Buttery smooth and naturally sweet. Packed with zinc, iron, and heart-healthy fats — perfect for snacking, cooking, or gifting.</p>
+        <div class="ptags"><span class="ptag">Creamy Texture</span><span class="ptag">Iron Rich</span><span class="ptag">Energy Boost</span></div>
+        <button class="btn bd" onclick="go('products')"><span>Learn More</span></button>
+      </div>
+    </div>
+    <div class="hpr" style="direction:rtl">
+      <div class="hpri" style="direction:ltr"><img src="walnuts.jpg" alt="Walnuts" loading="lazy"/></div>
+      <div class="hprc rv" style="direction:ltr">
+        <span class="pnum">04</span>
+        <h3 class="pname">Walnuts</h3>
+        <p class="pdesc">Nature's brain food. Loaded with Omega-3 fatty acids, our walnuts support cognitive health and heart wellness — dried naturally to preserve every nutrient.</p>
+        <div class="ptags"><span class="ptag">Omega-3</span><span class="ptag">Brain Food</span><span class="ptag">Anti-inflammatory</span></div>
+        <button class="btn bd" onclick="go('products')"><span>Learn More</span></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec seca">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="ey rv" style="justify-content:center">Our Commitment</div>
+      <h2 class="rv" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;color:var(--earth);margin-bottom:14px">Why Families Choose<br><em style="font-style:italic;color:var(--bl)">M.A & CO</em></h2>
+      <p class="rv" style="font-size:0.87rem;color:var(--ts);max-width:440px;margin:0 auto;line-height:1.9;font-weight:300">Four promises we keep — every single day, with every single product.</p>
+    </div>
+    <div class="wg">
+      <div class="wc rv d1"><span class="wi">🌱</span><h3 class="wt">100% Natural</h3><p class="wx">No artificial colors, flavors, or preservatives — ever. Pure as nature intended, from farm to your table.</p></div>
+      <div class="wc rv d2"><span class="wi">⭐</span><h3 class="wt">Premium Quality</h3><p class="wx">Every batch meticulously graded. Only the finest nuts pass our standards — nothing mediocre makes it through.</p></div>
+      <div class="wc rv d3"><span class="wi">📦</span><h3 class="wt">Fresh Packaging</h3><p class="wx">Airtight, eco-conscious seals lock in freshness and flavour from the moment of packing to the moment you open it.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ PRODUCTS ══ -->
+<div class="page" id="products">
+  <div class="ph"><div class="phc">
+    <div class="ey" style="justify-content:center">Our Collection</div>
+    <h1 class="pdtl">Premium Dry Fruits</h1>
+    <p class="pdsub">Handpicked from the world's finest sources. Pure, natural, and packed with goodness.</p>
+  </div></div>
+  <div class="pfl">
+    <div class="pfc rv">
+      <div class="pfci"><img src="almonds.jpg" alt="Almonds" loading="lazy"/><div class="pfcio"></div><div class="pfcnb">01</div></div>
+      <div class="pfcc">
+        <div class="pftag">Premium Nut</div>
+        <h2 class="pfname">Almonds</h2>
+        <p class="pfdesc">Our whole almonds are sourced from the finest orchards and naturally dried to perfection. Rich in Vitamin E, magnesium, and healthy fats — no bleaching, no oil coating, just pure almonds.</p>
+        <div class="pfben">
+          <div class="pfbi">Excellent source of Vitamin E & magnesium</div>
+          <div class="pfbi">Supports heart health & cholesterol balance</div>
+          <div class="pfbi">High protein, ideal for active lifestyles</div>
+          <div class="pfbi">Zero artificial additives or preservatives</div>
+        </div>
+        <div class="pfbtns">
+          <button class="btn bd" onclick="go('pricing')"><span>View Pricing</span></button>
+          <button class="btn bo" onclick="go('contact')">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pfc rv">
+      <div class="pfci"><img src="pistachios.jpg" alt="Pistachios" loading="lazy"/><div class="pfcio"></div><div class="pfcnb">02</div></div>
+      <div class="pfcc">
+        <div class="pftag">Gourmet Nut</div>
+        <h2 class="pfname">Pistachios</h2>
+        <p class="pfdesc">Vibrant green, naturally roasted, and bursting with flavour. Our pistachios are carefully shelled and graded for uniform size — a great source of protein, fibre, and antioxidants.</p>
+        <div class="pfben">
+          <div class="pfbi">Rich in antioxidants & plant-based protein</div>
+          <div class="pfbi">Supports gut health with high fibre content</div>
+          <div class="pfbi">Natural green colour — no dyes added</div>
+          <div class="pfbi">Uniform grade, handpicked for quality</div>
+        </div>
+        <div class="pfbtns">
+          <button class="btn bd" onclick="go('pricing')"><span>View Pricing</span></button>
+          <button class="btn bo" onclick="go('contact')">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pfc rv">
+      <div class="pfci"><img src="cashews.jpg" alt="Cashews" loading="lazy"/><div class="pfcio"></div><div class="pfcnb">03</div></div>
+      <div class="pfcc">
+        <div class="pftag">Creamy Nut</div>
+        <h2 class="pfname">Cashews</h2>
+        <p class="pfdesc">Smooth, buttery, and naturally sweet. Our whole cashews are sourced from the most fertile cashew belts — packed with zinc, iron, and heart-healthy monounsaturated fats.</p>
+        <div class="pfben">
+          <div class="pfbi">Excellent source of zinc & iron</div>
+          <div class="pfbi">Rich in heart-healthy monounsaturated fats</div>
+          <div class="pfbi">Whole, unbroken kernels — premium grade</div>
+          <div class="pfbi">Ideal for cooking, baking, or snacking</div>
+        </div>
+        <div class="pfbtns">
+          <button class="btn bd" onclick="go('pricing')"><span>View Pricing</span></button>
+          <button class="btn bo" onclick="go('contact')">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="pfc rv">
+      <div class="pfci"><img src="walnuts.jpg" alt="Walnuts" loading="lazy"/><div class="pfcio"></div><div class="pfcnb">04</div></div>
+      <div class="pfcc">
+        <div class="pftag">Brain Food</div>
+        <h2 class="pfname">Walnuts</h2>
+        <p class="pfdesc">Nature's most powerful brain food. Loaded with Omega-3 fatty acids and antioxidants, our walnuts are dried at optimal conditions to preserve their natural oils and full nutritional value.</p>
+        <div class="pfben">
+          <div class="pfbi">Highest Omega-3 content of any tree nut</div>
+          <div class="pfbi">Supports cognitive health & memory</div>
+          <div class="pfbi">Anti-inflammatory properties</div>
+          <div class="pfbi">Naturally dried, no added oils or salt</div>
+        </div>
+        <div class="pfbtns">
+          <button class="btn bd" onclick="go('pricing')"><span>View Pricing</span></button>
+          <button class="btn bo" onclick="go('contact')">Enquire Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRICING ══ -->
+<div class="page" id="pricing">
+  <div class="ph"><div class="phc">
+    <div class="ey" style="justify-content:center">Transparent Rates</div>
+    <h1 class="pdtl">Simple, Fair Pricing</h1>
+    <p class="pdsub">No hidden charges. Choose the pack that fits your lifestyle and budget.</p>
+    <div class="ptgl">
+      <button class="tbn ac" id="tb-r" onclick="swP('r')">Retail</button>
+      <button class="tbn" id="tb-b" onclick="swP('b')">Bulk / Wholesale</button>
+    </div>
+  </div></div>
+
+  <section class="sec" id="rs">
+    <div class="pg">
+      <div class="pc rv d1">
+        <span class="ptier">Starter Pack</span>
+        <h3 class="pnm">Almonds</h3>
+        <div class="prw"><span class="pcu">Rs.</span><span class="pam">850</span></div>
+        <p class="pno">Per 500g pack</p>
+        <div class="pdv"></div>
+        <ul class="pfl2">
+          <li>Premium grade whole almonds</li>
+          <li>Airtight sealed packaging</li>
+          <li>No preservatives added</li>
+          <li>Best before 12 months</li>
+        </ul>
+        <button class="btn bo pct" onclick="go('contact')">Order Now</button>
+      </div>
+      <div class="pc pcf rv d2">
+        <div class="pbdg">Most Popular</div>
+        <span class="ptier">Best Value</span>
+        <h3 class="pnm">Mixed Nuts Box</h3>
+        <div class="prw"><span class="pcu">Rs.</span><span class="pam">2,999</span></div>
+        <p class="pno">All 4 products · 500g each</p>
+        <div class="pdv"></div>
+        <ul class="pfl2">
+          <li>Almonds, Pistachios, Cashews & Walnuts</li>
+          <li>Premium gift-ready packaging</li>
+          <li>Free delivery on this pack</li>
+          <li>Ideal for gifting or family use</li>
+        </ul>
+        <button class="btn bg pct" onclick="go('contact')">Order Now</button>
+      </div>
+      <div class="pc rv d3">
+        <span class="ptier">Premium Pack</span>
+        <h3 class="pnm">Pistachios</h3>
+        <div class="prw"><span class="pcu">Rs.</span><span class="pam">1,200</span></div>
+        <p class="pno">Per 500g pack</p>
+        <div class="pdv"></div>
+        <ul class="pfl2">
+          <li>Gourmet grade pistachios</li>
+          <li>Natural green, zero dyes</li>
+          <li>Airtight sealed packaging</li>
+          <li>Best before 10 months</li>
+        </ul>
+        <button class="btn bo pct" onclick="go('contact')">Order Now</button>
+      </div>
+    </div>
+    <div style="max-width:1100px;margin:40px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="pc rv" style="display:flex;align-items:center;justify-content:space-between;padding:24px 28px">
+        <div><span style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ts);display:block;margin-bottom:3px">Retail · 500g</span><h4 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--earth)">Cashews</h4></div>
+        <div style="text-align:right"><span style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--bl)">Rs. 1,050</span><button class="btn bo" style="padding:8px 18px;font-size:0.7rem;display:block;margin-top:8px" onclick="go('contact')">Order</button></div>
+      </div>
+      <div class="pc rv d1" style="display:flex;align-items:center;justify-content:space-between;padding:24px 28px">
+        <div><span style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ts);display:block;margin-bottom:3px">Retail · 500g</span><h4 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--earth)">Walnuts</h4></div>
+        <div style="text-align:right"><span style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--bl)">Rs. 950</span><button class="btn bo" style="padding:8px 18px;font-size:0.7rem;display:block;margin-top:8px" onclick="go('contact')">Order</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bs" style="display:none">
+    <div class="blk rv">
+      <div>
+        <h3>Wholesale & Bulk Orders</h3>
+        <p>We offer competitive wholesale pricing for retailers, restaurants, and corporate gifting. Minimum order quantities apply. Contact us for custom quotes on large volumes.</p>
+        <p>All bulk orders include priority packaging, dedicated account management, and flexible payment terms.</p>
+        <button class="btn bd" onclick="go('contact')" style="margin-top:16px"><span>Get a Custom Quote</span></button>
+      </div>
+      <div class="bis">
+        <div class="bi rv"><div><div class="bin">Almonds</div><div style="font-size:0.7rem;color:var(--ts)">Min 5 kg · per kg rate</div></div><div class="bip">Rs. 1,450 / kg</div></div>
+        <div class="bi rv d1"><div><div class="bin">Pistachios</div><div style="font-size:0.7rem;color:var(--ts)">Min 5 kg · per kg rate</div></div><div class="bip">Rs. 2,100 / kg</div></div>
+        <div class="bi rv d2"><div><div class="bin">Cashews</div><div style="font-size:0.7rem;color:var(--ts)">Min 5 kg · per kg rate</div></div><div class="bip">Rs. 1,800 / kg</div></div>
+        <div class="bi rv d3"><div><div class="bin">Walnuts</div><div style="font-size:0.7rem;color:var(--ts)">Min 5 kg · per kg rate</div></div><div class="bip">Rs. 1,650 / kg</div></div>
+        <div class="bi rv d4" style="background:var(--cream2);border-color:var(--gold)"><div><div class="bin" style="color:var(--br)">Mixed Assortment</div><div style="font-size:0.7rem;color:var(--ts)">All 4 · Min 20 kg total</div></div><div class="bip" style="color:var(--gold)">Custom Quote</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="about">
+  <div class="abs">
+    <div class="abi">
+      <img src="walnuts.jpg" alt="About M.A & CO" loading="lazy"/>
+      <div class="abio"></div>
+      <div class="abic">"Purity is not a feature — it is a promise."</div>
+    </div>
+    <div class="abcs">
+      <div class="ey">Our Story</div>
+      <h1 class="abtt">Where <em>Nature</em><br>Meets Integrity</h1>
+      <p class="abp">M.A & CO was born from a simple belief: the finest foods come from the purest sources. We started as a family-driven venture with a deep passion for quality and an unwavering commitment to honesty.</p>
+      <p class="abp">We work directly with farmers across the globe — hand-selecting, naturally drying, and carefully packaging every product. No shortcuts. No additives. Just nature's best.</p>
+      <p class="abp">When you choose M.A & CO, you choose a brand that treats your health as sacred — because what you eat shapes who you are.</p>
+      <div class="avg">
+        <div class="avc"><span class="avic">🌱</span><div class="avn">100% Natural</div><p class="avt">Zero preservatives, zero artificial anything. Pure as nature intended.</p></div>
+        <div class="avc"><span class="avic">⭐</span><div class="avn">Premium Quality</div><p class="avt">Rigorous grading at every step. Only the finest reach you.</p></div>
+        <div class="avc"><span class="avic">📦</span><div class="avn">Fresh Packaging</div><p class="avt">Airtight seals preserve freshness from farm to your hands.</p></div>
+        <div class="avc"><span class="avic">🤝</span><div class="avn">Trusted Brand</div><p class="avt">10,000+ families trust us for their daily nutrition.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="stbd">
+    <div>
+      <h2>Our Mission Is to Bring the World's <em>Best Nuts</em> to Your Home</h2>
+      <p>We travel the world so you don't have to. Our sourcing team personally visits farms in California, Iran, Vietnam, and beyond — verifying quality, sustainability, and ethical practices.</p>
+      <p>Every product is a reflection of our commitment to doing things right. We don't cut corners. We don't compromise. We deliver exactly what we promise.</p>
+      <div class="stst">
+        <div><span class="ssn">4+</span><span class="ssl">Countries Sourced</span></div>
+        <div><span class="ssn">99%</span><span class="ssl">Satisfaction Rate</span></div>
+        <div><span class="ssn">0</span><span class="ssl">Additives Used</span></div>
+      </div>
+    </div>
+    <div class="sri"><img src="cashews.jpg" alt="Mission" loading="lazy"/></div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="contact">
+  <div class="ph"><div class="phc">
+    <div class="ey" style="justify-content:center">Reach Out</div>
+    <h1 class="pdtl">Let's Talk</h1>
+    <p class="pdsub">Have a question, bulk order inquiry, or want to say hello? We'd love to hear from you.</p>
+  </div></div>
+  <section class="sec">
+    <div class="cl">
+      <div class="cll rv">
+        <h2>We're <em>Here</em><br>for You</h2>
+        <p>Whether you're a first-time buyer or a returning wholesale partner, we treat every enquiry with care and attention.</p>
+        <div class="cd"><div class="cdi">📞</div><div><div class="cdl">Phone</div><div class="cdv">+92 300 1234567</div></div></div>
+        <div class="cd"><div class="cdi">✉️</div><div><div class="cdl">Email</div><div class="cdv">hello@maandco.com</div></div></div>
+        <div class="cd"><div class="cdi">📍</div><div><div class="cdl">Location</div><div class="cdv">Rawalpindi, Punjab, Pakistan</div></div></div>
+        <div class="cd"><div class="cdi">🕐</div><div><div class="cdl">Business Hours</div><div class="cdv">Mon – Sat · 9:00 AM – 7:00 PM</div></div></div>
+      </div>
+      <div class="cfw rv d2">
+        <h3>Send a Message</h3>
+        <p>We'll get back to you within 24 hours.</p>
+        <div class="fr">
+          <div class="fg"><label>First Name</label><input type="text" id="fn" placeholder="First name"/></div>
+          <div class="fg"><label>Last Name</label><input type="text" id="ln" placeholder="Last name"/></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" id="fe" placeholder="your@email.com"/></div>
+        <div class="fg"><label>Enquiry Type</label><select id="ft"><option value="">Select type...</option><option>Retail Order</option><option>Bulk / Wholesale</option><option>Corporate Gifting</option><option>General Enquiry</option></select></div>
+        <div class="fg"><label>Message</label><textarea id="fm" placeholder="Tell us how we can help..."></textarea></div>
+        <button class="btn bd" onclick="sub()" style="width:100%;justify-content:center"><span>Send Message</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        <div class="fsm" id="fsm">✅ Message sent! We'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fln">M.A & CO<span class="dot"> .</span></div>
+      <p class="fd">Pure & Premium Dry Fruits sourced from the world's finest farms. Naturally wholesome, always honest.</p>
+      <div class="sr2">
+        <a class="sc3" href="#" aria-label="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a class="sc3" href="#" aria-label="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a class="sc3" href="#" aria-label="WhatsApp"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.868-1.426A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+        <a class="sc3" href="#" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      </div>
+    </div>
+    <div class="fc"><h4>Navigate</h4><ul class="fn2"><li><a onclick="go('home')">Home</a></li><li><a onclick="go('products')">Products</a></li><li><a onclick="go('pricing')">Pricing</a></li><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="fc"><h4>Products</h4><ul class="fn2"><li><a onclick="go('products')">Almonds</a></li><li><a onclick="go('products')">Pistachios</a></li><li><a onclick="go('products')">Cashews</a></li><li><a onclick="go('products')">Walnuts</a></li></ul></div>
+    <div class="fc"><h4>Contact</h4><ul class="fn2"><li><a>+92 300 1234567</a></li><li><a>hello@maandco.com</a></li><li><a>Rawalpindi, Pakistan</a></li><li><a>Mon–Sat, 9AM–7PM</a></li></ul></div>
+  </div>
+  <div class="fb">
+    <p class="fcp">© 2024 M.A & CO — All Rights Reserved</p>
+    <p class="fmade">Pure & Premium Dry Fruits</p>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curf=document.getElementById('curf');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function anim(){fx+=(mx-fx)*0.12;fy+=(my-fy)*0.12;curf.style.left=fx+'px';curf.style.top=fy+'px';requestAnimationFrame(anim)})();
+document.querySelectorAll('a,button,.wc,.avc,.pc,.pfc,.hpr').forEach(el=>{
+  el.addEventListener('mouseenter',()=>curf.classList.add('h'));
+  el.addEventListener('mouseleave',()=>curf.classList.remove('h'));
+});
+
+// Navigation
+const ps=['home','products','pricing','about','contact'];
+function go(id){
+  ps.forEach(p=>{
+    document.getElementById(p).classList.remove('ac');
+    const n=document.getElementById('n-'+p);
+    if(n)n.classList.remove('ac');
+  });
+  document.getElementById(id).classList.add('ac');
+  const n=document.getElementById('n-'+id);
+  if(n)n.classList.add('ac');
+  window.scrollTo({top:0,behavior:'smooth'});
+  cMob();
+  setTimeout(initRv,80);
+}
+
+// Mobile menu
+function tMob(){document.getElementById('mob').classList.toggle('o');document.getElementById('ham').classList.toggle('o')}
+function cMob(){document.getElementById('mob').classList.remove('o');document.getElementById('ham').classList.remove('o')}
+
+// Scroll nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',window.scrollY>10));
+
+// Hero img
+const hi=document.getElementById('hi');
+if(hi){hi.addEventListener('load',()=>hi.classList.add('rdy'));if(hi.complete)hi.classList.add('rdy')}
+
+// Pricing toggle
+function swP(t){
+  document.getElementById('rs').style.display=t==='r'?'block':'none';
+  document.getElementById('bs').style.display=t==='b'?'block':'none';
+  document.getElementById('tb-r').classList.toggle('ac',t==='r');
+  document.getElementById('tb-b').classList.toggle('ac',t==='b');
+  setTimeout(initRv,80);
+}
+
+// Reveal animations
+function initRv(){
+  const els=document.querySelectorAll('.page.ac .rv:not(.vi)');
+  if('IntersectionObserver' in window){
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vi');obs.unobserve(e.target)}});
+    },{threshold:0.08});
+    els.forEach(el=>obs.observe(el));
+  } else {
+    els.forEach(el=>el.classList.add('vi'));
+  }
+}
+initRv();
+
+// Contact form
+function sub(){
+  const fn=document.getElementById('fn').value.trim();
+  const fe=document.getElementById('fe').value.trim();
+  const fm=document.getElementById('fm').value.trim();
+  if(!fn||!fe||!fm){alert('Please fill in your name, email, and message.');return;}
+  ['fn','ln','fe','ft','fm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  const s=document.getElementById('fsm');
+  s.style.display='block';
+  setTimeout(()=>s.style.display='none',5000);
+}
+</script>
+</body>
+</html>
